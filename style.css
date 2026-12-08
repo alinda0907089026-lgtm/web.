@@ -1,0 +1,805 @@
+/* ==================== 1. 全局變數與基礎重置 ==================== */
+:root {
+    --primary-purple: #7B52B9;
+    --primary-light-purple: #F3ECFA;
+    --accent-pink: #FF8EAC;
+    --accent-soft-pink: #FFF0F4;
+    --text-dark: #2D2338;
+    --text-muted: #6E627A;
+    --bg-light: #FAF8FC;
+    --card-bg: #FFFFFF;
+    --border-radius-lg: 20px;
+    --border-radius-md: 12px;
+    --box-shadow: 0 10px 30px rgba(123, 82, 185, 0.08);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 70px;
+    }
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.bg-white {
+    background-color: #FFFFFF !important;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ==================== 2. 導覽列 (Navbar) ==================== */
+.header {
+    position: sticky;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-purple);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-sparkle {
+    color: var(--accent-pink);
+}
+
+.logo-sub {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--primary-purple);
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-purple);
+    border-radius: 2px;
+}
+
+.btn-cta-nav {
+    background-color: var(--accent-pink);
+    color: #FFF;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 142, 172, 0.4);
+    transition: var(--transition-smooth);
+    min-height: 44px;
+}
+
+.btn-cta-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 142, 172, 0.6);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-purple);
+    border-radius: 2px;
+}
+
+/* ==================== 3. Hero Section (主頁圖文區) ==================== */
+.hero {
+    background: linear-gradient(135deg, #F5EBFC 0%, #FFF0F5 100%);
+    padding: 70px 0 60px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.hero-text-content {
+    text-align: left;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: #FFF;
+    color: var(--primary-purple);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    line-height: 1.3;
+}
+
+.hero-title span {
+    color: var(--primary-purple);
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-img-card {
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(123, 82, 185, 0.15);
+    border: 5px solid #FFFFFF;
+    transition: var(--transition-smooth);
+}
+
+.hero-img-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(123, 82, 185, 0.22);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.btn-primary {
+    background-color: var(--primary-purple);
+    color: #FFF;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(123, 82, 185, 0.3);
+    transition: var(--transition-smooth);
+    border: none;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(123, 82, 185, 0.5);
+}
+
+.btn-secondary {
+    background-color: #FFF;
+    color: var(--primary-purple);
+    border: 2px solid var(--primary-purple);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-light-purple);
+}
+
+.btn-sm {
+    font-size: 0.95rem !important;
+    padding: 10px 22px !important;
+}
+
+/* ==================== 4. 通用區塊與卡片 ==================== */
+.section {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+/* 品牌故事卡片 */
+.story-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 45px;
+    box-shadow: var(--box-shadow);
+}
+
+.card-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.story-text {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.space-tag {
+    background-color: var(--primary-light-purple);
+    color: var(--primary-purple);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+/* 搜尋框與篩選器 */
+.search-box-wrapper {
+    max-width: 500px;
+    margin: 0 auto 25px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid #E0D5ED;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.search-input:focus {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 3px rgba(123, 82, 185, 0.15);
+}
+
+.filter-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: #FFF;
+    border: 1px solid #E0D5ED;
+    color: var(--text-muted);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    min-height: 44px;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--primary-purple);
+    color: #FFF;
+    border-color: var(--primary-purple);
+    box-shadow: 0 4px 12px rgba(123, 82, 185, 0.25);
+}
+
+/* 商品卡片 Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-md);
+    padding: 25px;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.product-card.hidden {
+    display: none;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.product-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.product-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.product-price {
+    color: var(--accent-pink);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* ==================== 5. 門市三大空間 (含圖文視覺卡片) ==================== */
+.space-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.space-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    border: 1px solid #F0E6FA;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.space-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(123, 82, 185, 0.15);
+}
+
+.space-img-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.space-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.space-card:hover .space-img {
+    transform: scale(1.06);
+}
+
+.space-card-body {
+    padding: 25px;
+    flex: 1;
+}
+
+.space-card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.space-card-desc {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+/* ==================== 6. 地圖與導航區塊 ==================== */
+.map-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 35px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    padding: 35px;
+    box-shadow: var(--box-shadow);
+    border: 1px solid #F0E6FA;
+    align-items: center;
+}
+
+.map-info-card h3 {
+    color: var(--primary-purple);
+    font-size: 1.6rem;
+    margin: 10px 0 15px;
+}
+
+.map-info-card p {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.map-btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.map-iframe-container {
+    width: 100%;
+    height: 360px;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ==================== 7. 手風琴與 Modal 彈窗 ==================== */
+.accordion-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.accordion-item {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-md);
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(123, 82, 185, 0.05);
+    border: 1px solid #F0E6FA;
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 16px 20px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition-smooth);
+    min-height: 44px;
+}
+
+.accordion-icon {
+    font-size: 1.3rem;
+    color: var(--primary-purple);
+    transition: transform 0.3s ease;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(45deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    background-color: #FAF8FC;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    transition: max-height 0.3s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 200px;
+    padding: 15px 20px;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(45, 35, 56, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-card {
+    background-color: var(--card-bg);
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--border-radius-lg);
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    position: relative;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #E0D5ED;
+    border-radius: var(--border-radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary-purple);
+    color: #FFF;
+    padding: 14px;
+    border-radius: 50px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--primary-purple);
+    color: #FFF;
+    padding: 15px 25px;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(123, 82, 185, 0.4);
+    font-weight: 500;
+    z-index: 3000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ==================== 8. 行動端 Bottom Bar & Footer ==================== */
+.mobile-bottom-bar {
+    display: none;
+}
+
+.footer {
+    background-color: #231B2E;
+    color: #D3C9E0;
+    padding: 60px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-title {
+    color: #FFF;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.footer-copyright {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #8C7E9E;
+}
+
+@media (max-width: 992px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-text-content {
+        text-align: center;
+    }
+    .hero-cta-group {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #FFF;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        display: none;
+    }
+    .nav-links.open { display: flex; }
+
+    .hero-title { font-size: 2.1rem; }
+    .map-wrapper { grid-template-columns: 1fr; padding: 25px; }
+    .map-iframe-container { height: 280px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+
+    .mobile-bottom-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 65px;
+        background-color: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+        border-top: 1px solid #F0E6FA;
+        z-index: 1500;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .bottom-bar-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        font-weight: 500;
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .bottom-bar-icon {
+        font-size: 1.2rem;
+        margin-bottom: 2px;
+    }
+
+    .bottom-bar-item.highlight {
+        background-color: var(--primary-purple);
+        color: #FFF;
+        font-weight: 700;
+    }
+}

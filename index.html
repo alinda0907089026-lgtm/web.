@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玟香追星店 Starry by Mingxiang | 陪伴每一份追星的回憶</title>
+    <meta name="description" content="玟香追星店專為 K-POP 與追星族群打造，提供平價高質感偶像周邊（NT$20~800）、商品展示區、拍照區與小卡交換社群空間。門市位於台中市西區星光街88號。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Header Navigation -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <span class="logo-sparkle">✦</span> 玟香追星店 <span class="logo-sub">Starry</span>
+            </a>
+            <button class="hamburger" id="hamburgerBtn" aria-label="切換選單">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="nav-item">品牌故事</a></li>
+                <li><a href="#shop" class="nav-item">周邊商城</a></li>
+                <li><a href="#space" class="nav-item">門市空間</a></li>
+                <li><a href="#map" class="nav-item">門市地圖</a></li>
+                <li><a href="#rules" class="nav-item">門市須知</a></li>
+            </ul>
+            <button class="btn-cta-nav" id="openModalNavBtn">小卡交換登記</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section (含 Hero 視覺形象圖) -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-text-content">
+                        <span class="hero-badge">✦ 專屬於追星族群的溫馨小天地 ✦</span>
+                        <h1 class="hero-title">陪伴每一份<span>追星的回憶</span></h1>
+                        <p class="hero-subtitle">用心挑選高品質偶像周邊，提供屬於追星族的溫馨小天地。無論是尋找珍藏小卡，還是與同好分享追星快樂，玟香一直都在。</p>
+                        <div class="hero-cta-group">
+                            <a href="#shop" class="btn-primary">探索熱門周邊 (NT$20起)</a>
+                            <button class="btn-secondary" id="openModalHeroBtn">登記小卡交換</button>
+                        </div>
+                    </div>
+                    <div class="hero-img-card">
+                        <img src="images/starry_hero_banner.png" alt="玟香追星店夢幻星空主題氛圍" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 品牌故事 -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="story-card">
+                    <span class="space-tag">Brand Story</span>
+                    <h2 class="card-title">創立背景與初心</h2>
+                    <p class="story-text">「玟香追星店」源自創辦人對偶像與追星文化的熱愛，希望打造一個屬於追星族的小天地。</p>
+                    <p class="story-text">店名<strong>「玟香」</strong>代表創辦人的初心，<strong>「追星」</strong>則象徵對喜愛的偶像一路支持與陪伴。我們希望透過販售偶像周邊，讓每位粉絲都能收藏喜歡的回憶，也能與同好分享追星的快樂。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 周邊商城與價格篩選 -->
+        <section id="shop" class="section bg-white">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">熱門周邊與價格篩選</h2>
+                    <p class="section-desc">商品價格約落在 NT$20～800，讓學生族群也能輕鬆享受追星與收藏的樂趣</p>
+                </div>
+
+                <div class="search-box-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋周邊商品（例如：小卡、明信片、立牌、專輯...）">
+                </div>
+
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">全部周邊</button>
+                    <button class="filter-btn" data-filter="under100">NT$ 100 以下</button>
+                    <button class="filter-btn" data-filter="100to300">NT$ 100 - 300</button>
+                    <button class="filter-btn" data-filter="above300">NT$ 300 以上</button>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <div class="product-card" data-price="50">
+                        <div class="product-icon">🃏</div>
+                        <h3 class="product-title">偶像官方小卡</h3>
+                        <p class="product-desc">用心挑選高品質官方絕版與熱門小卡</p>
+                        <p class="product-price">NT$ 50</p>
+                    </div>
+                    <div class="product-card" data-price="150">
+                        <div class="product-icon">🖼️</div>
+                        <h3 class="product-title">限定明信片套組</h3>
+                        <p class="product-desc">精美高解析度應援畫報與明信片</p>
+                        <p class="product-price">NT$ 150</p>
+                    </div>
+                    <div class="product-card" data-price="280">
+                        <div class="product-icon">🔑</div>
+                        <h3 class="product-title">壓克力立牌吊飾</h3>
+                        <p class="product-desc">質感全彩壓克力偶像週邊吊飾</p>
+                        <p class="product-price">NT$ 280</p>
+                    </div>
+                    <div class="product-card" data-price="580">
+                        <div class="product-icon">💿</div>
+                        <h3 class="product-title">官方全新未拆專輯</h3>
+                        <p class="product-desc">正版韓流專輯與應援商品品質保證</p>
+                        <p class="product-price">NT$ 580</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 門市三大空間 (結合實體概念圖) -->
+        <section id="space" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">實體門市三大特色空間</h2>
+                    <p class="section-desc">打造舒適、方便的追星空間，讓粉絲能找到自己喜歡的收藏</p>
+                </div>
+                <div class="space-grid">
+                    <div class="space-card">
+                        <div class="space-img-wrapper">
+                            <img src="images/starry_product_zone.png" alt="商品展示區" class="space-img" loading="lazy">
+                        </div>
+                        <div class="space-card-body">
+                            <span class="space-tag">Zone 1</span>
+                            <h3 class="space-card-title">商品展示區</h3>
+                            <p class="space-card-desc">分類明確、動線明亮，陳列多元的偶像周邊商品，方便挑選珍藏。</p>
+                        </div>
+                    </div>
+                    <div class="space-card">
+                        <div class="space-img-wrapper">
+                            <img src="images/starry_photo_zone.png" alt="拍照區" class="space-img" loading="lazy">
+                        </div>
+                        <div class="space-card-body">
+                            <span class="space-tag">Zone 2</span>
+                            <h3 class="space-card-title">拍照區</h3>
+                            <p class="space-card-desc">精心佈置的夢幻光影牆與佈景，帶上小卡與偶像周邊留下美麗打卡照。</p>
+                        </div>
+                    </div>
+                    <div class="space-card">
+                        <div class="space-img-wrapper">
+                            <img src="images/starry_lounge_zone.png" alt="休息交流區" class="space-img" loading="lazy">
+                        </div>
+                        <div class="space-card-body">
+                            <span class="space-tag">Zone 3</span>
+                            <h3 class="space-card-title">休息交流區</h3>
+                            <p class="space-card-desc">提供舒適座椅與交流空間，讓粉絲拆卡、開箱，享受同好互動快樂。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 門市位置與 Google 地圖 -->
+        <section id="map" class="section bg-white">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">門市位置與地圖導航</h2>
+                    <p class="section-desc">歡迎前來現場參觀選購，與追星同好交流</p>
+                </div>
+
+                <div class="map-wrapper">
+                    <div class="map-info-card">
+                        <span class="space-tag">Store Location</span>
+                        <h3>✦ 玟香追星店 Starry</h3>
+                        <p><strong>📍 門市地址：</strong>台中市西區星光街88號</p>
+                        <p><strong>⏰ 營業時間：</strong>週二至週日 12:00 - 20:00（週一公休）</p>
+                        <p><strong>🚌 交通指引：</strong>台中火車站轉乘公車至「星光商圈站」下車，步行 3 分鐘即達。</p>
+
+                        <div class="map-btn-group">
+                            <a href="https://maps.google.com/?q=台中市西區星光街88號" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+                                🧭 開啟 Google 地圖導航
+                            </a>
+                            <button type="button" class="btn-secondary btn-sm" id="copyAddressBtn">
+                                📋 複製門市地址
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="map-iframe-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3640.887889!2d120.6625!3d24.148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m3!2s!2s台中市西區!5e0!3m2!1szh-TW!2stw!4v1700000000000" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="玟香追星店門市地圖">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 門市須知與活動交流手風琴 (Accordion) -->
+        <section id="rules" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">門市規範與粉絲活動</h2>
+                    <p class="section-desc">點擊展開詳細說明</p>
+                </div>
+
+                <div class="accordion-container">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>✦ 粉絲交流與限定活動</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>不定期舉辦小卡交換、偶像生日應援、抽獎及粉絲交流活動，增加粉絲之間的互動。</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>✦ 門市溫馨守則與規範</span>
+                            <span class="accordion-icon">+</span>
+                        </button>
+                        <div class="accordion-content">
+                            <p>請遵守店內秩序，不大聲喧嘩、不破壞商品，並尊重其他粉絲與店員，共同維護舒適良好的追星環境。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Modal 彈窗表單 -->
+    <div class="modal-overlay" id="exchangeModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModalBtn" aria-label="關閉視窗">&times;</button>
+            <div class="modal-header">
+                <h3>✦ 小卡交換與應援線上登記</h3>
+                <p>請填寫聯絡資料，店員將為您對接門市或線上交換交流！</p>
+            </div>
+            <form id="exchangeForm">
+                <div class="form-group">
+                    <label for="userName">您的暱稱 *</label>
+                    <input type="text" id="userName" class="form-control" placeholder="例如：玟香小粉絲" required>
+                </div>
+                <div class="form-group">
+                    <label for="userContact">聯絡方式 (IG / Line ID) *</label>
+                    <input type="text" id="userContact" class="form-control" placeholder="@starry_fan" required>
+                </div>
+                <div class="form-group">
+                    <label for="idolGroup">擁有/欲交換之偶像或團體 *</label>
+                    <input type="text" id="idolGroup" class="form-control" placeholder="例如：SEVENTEEN / IVE" required>
+                </div>
+                <button type="submit" class="btn-submit">確認送出登記</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. Mobile Bottom Action Bar -->
+    <div class="mobile-bottom-bar">
+        <a href="https://maps.google.com/?q=台中市西區星光街88號" target="_blank" rel="noopener" class="bottom-bar-item">
+            <span class="bottom-bar-icon">🗺️</span>
+            <span>門市地圖</span>
+        </a>
+        <button class="bottom-bar-item highlight" id="mobileCtaBtn">
+            <span class="bottom-bar-icon">🃏</span>
+            <span>小卡交換</span>
+        </button>
+    </div>
+
+    <!-- 10. Toast 通知 -->
+    <div class="toast" id="toastNotification">提示訊息</div>
+
+    <!-- 11. Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4 class="footer-title">玟香追星店 Starry by Mingxiang</h4>
+                    <p class="footer-text">陪伴每一份追星的回憶，堅持用心挑選商品、重視品質與服務。</p>
+                </div>
+                <div>
+                    <p><strong>📍 門市地址：</strong>台中市西區星光街88號</p>
+                    <p><strong>⏰ 營業時間：</strong>週二至週日 12:00 - 20:00 (週一公休)</p>
+                </div>
+                <div>
+                    <p><strong>📱 社群帳號：</strong>@starry_mingxiang</p>
+                    <p><strong>🛍️ 價格區間：</strong>NT$ 20 ～ 800</p>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Starry by Mingxiang. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
